@@ -21,14 +21,14 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Executing JUnit Test Cases'
-                bat 'mvn test'
+                bat '"C:\\Program Files\\apache-maven-3.10.3\\bin\\mvn.cmd" test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Creating JAR File'
-                bat 'mvn package'
+                bat '"C:\\Program Files\\apache-maven-3.10.3\\bin\\mvn.cmd" package'
             }
         }
 
