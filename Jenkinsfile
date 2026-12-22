@@ -1,0 +1,52 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Fetching source code from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Java Application'
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing JUnit Test Cases'
+                bat 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Creating JAR File'
+                bat 'mvn package'
+            }
+        }
+
+    }
+
+    post {
+
+        always {
+            junit 'target/surefire-reports/*.xml'
+        }
+
+        success {
+            echo 'BUILD AND TEST SUCCESSFUL!'
+        }
+
+        failure {
+            echo 'BUILD OR TEST FAILED!'
+        }
+
+    }
+} 
