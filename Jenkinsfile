@@ -14,7 +14,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compiling Java Application'
-                bat 'mvn clean compile'
+                bat '"C:\\Program Files\\apache-maven-3.10.3\\bin\\mvn.cmd" clean compile'
             }
         }
 
