@@ -1,0 +1,44 @@
+name: Java CI Pipeline
+
+# Trigger workflow whenever code is pushed
+# or a pull request is created for main branch
+
+on:
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    # GitHub provides an Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+    # Step 1: Download source code from GitHub
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # Step 2: Install and configure Java 17
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    # Step 3: Display Java version
+    - name: Check Java Version
+      run: java -version
+
+    # Step 4: Display Maven version
+    - name: Check Maven Version
+      run: mvn -version
+
+    # Step 5: Compile Java application and execute JUnit tests
+    - name: Build and Test
+      run: mvn clean test
